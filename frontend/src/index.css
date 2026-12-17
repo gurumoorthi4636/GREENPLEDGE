@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#f7faf8] text-slate-900 font-sans antialiased;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out both;
+}
+
+@keyframes gpTreeSway {
+  0%, 100% { transform: rotate(-0.4deg); }
+  50%      { transform: rotate(0.7deg); }
+}
+
+@keyframes gpLeafFall {
+  0%   { transform: translate3d(0, -40px, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.78; }
+  50%  { transform: translate3d(38px, 46vh, 0) rotate(140deg); opacity: 0.72; }
+  90%  { opacity: 0.55; }
+  100% { transform: translate3d(-18px, 95vh, 0) rotate(290deg); opacity: 0; }
+}
+
+@keyframes gpGrassSway {
+  0%, 100% { transform: skewX(0deg); }
+  50%      { transform: skewX(4deg); }
+}
+
+@keyframes gpPersonPlant {
+  0%   { opacity: 0; transform: translateY(-8px); }
+  12%  { opacity: 1; transform: translateY(0px); }
+  45%  { opacity: 1; transform: translateY(8px) rotate(6deg); }
+  75%  { opacity: 1; transform: translateY(8px) rotate(6deg); }
+  100% { opacity: 0; transform: translateY(0px); }
+}
+
+@keyframes gpSeedDrop {
+  0%, 25% { opacity: 0; transform: translateY(-24px) scale(0.7); }
+  45%     { opacity: 1; transform: translateY(0px) scale(1); }
+  100%    { opacity: 1; transform: translateY(2px) scale(1); }
+}
+
+@keyframes gpPlantSway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50%      { transform: rotate(1.2deg); }
+}
+
+@keyframes gpPhotoGrassSway {
+  0%, 100% { transform: translateX(-6px) scale(1.06); }
+  50%      { transform: translateX(6px) scale(1.065); }
+}
+
+@keyframes gpPhotoSeedDrop {
+  0%   { opacity: 0; transform: translate(-50%, -110px) scale(0.8); }
+  20%  { opacity: 1; transform: translate(-50%, -70px) scale(1); }
+  65%  { opacity: 1; transform: translate(-50%, 6px) scale(0.95); }
+  100% { opacity: 0; transform: translate(-50%, 16px) scale(0.65); }
+}
+
+.gp-tree-sway {
+  transform-origin: 50% 82%;
+  animation: gpTreeSway 11s ease-in-out infinite;
+}
+
+.gp-leaf-fall {
+  animation: gpLeafFall var(--fall-dur, 15s) linear var(--fall-delay, 0s) infinite;
+}
+
+.gp-grass-sway {
+  transform-origin: bottom center;
+  animation: gpGrassSway 3.6s ease-in-out infinite;
+}
+
+.gp-plant-sway {
+  transform-origin: bottom center;
+  animation: gpPlantSway 5.5s ease-in-out infinite;
+}
+
+.gp-photo-grass-sway {
+  transform-origin: bottom center;
+  animation: gpPhotoGrassSway 6.5s ease-in-out infinite;
+}
+
+@keyframes gpThemeLeafSway {
+  0%   { transform: scale(1.06) translate3d(0px, 0px, 0) rotate(0deg); }
+  33%  { transform: scale(1.085) translate3d(8px, -5px, 0) rotate(0.6deg); }
+  66%  { transform: scale(1.07) translate3d(-7px, 4px, 0) rotate(-0.5deg); }
+  100% { transform: scale(1.06) translate3d(0px, 0px, 0) rotate(0deg); }
+}
+
+.gp-bg-theme-sway {
+  transform-origin: center center;
+  animation: gpThemeLeafSway 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-bg-theme-sway {
+    animation: none !important;
+    transform: scale(1.04);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800
+           text-white font-medium py-2.5 px-5 rounded-xl shadow-sm
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50
+           text-emerald-800 font-medium py-2.5 px-5 rounded-xl
+           border border-slate-200 transition-all duration-150;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-200/70 p-5
+           transition-shadow duration-150;
+  }
+  .input {
+    @apply w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900
+           focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600
+           transition-colors;
+  }
+  .badge-active    { @apply inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium px-2.5 py-0.5 rounded-full; }
+  .badge-completed { @apply inline-flex items-center gap-1 bg-teal-50 text-teal-700 border border-teal-200 text-xs font-medium px-2.5 py-0.5 rounded-full; }
+  .badge-flagged   { @apply inline-flex items-center gap-1 bg-red-50 text-red-700 border border-red-200 text-xs font-medium px-2.5 py-0.5 rounded-full; }
+  .badge-pending   { @apply inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-medium px-2.5 py-0.5 rounded-full; }
+  .badge-approved  { @apply inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium px-2.5 py-0.5 rounded-full; }
+  .sql-block {
+    @apply bg-slate-900 text-emerald-300 text-xs rounded-xl p-4 overflow-x-auto font-mono leading-relaxed;
+  }
+}
